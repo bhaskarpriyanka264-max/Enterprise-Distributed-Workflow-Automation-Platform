@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Enterprise event-driven workflow automation and operations console.">
+  <title>FlowOps — Workflow Automation</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <section id="login-screen" class="login-screen">
+    <div class="login-art">
+      <div class="art-grid"></div>
+      <div class="brand brand-large"><span class="brand-mark">F</span><span>flow<span class="brand-light">ops</span></span></div>
+      <div class="login-copy">
+        <div class="eyebrow">ORCHESTRATE WITH CONFIDENCE</div>
+        <h1>Make every process<br><span>move with purpose.</span></h1>
+        <p>A single control plane for scheduled workflows, distributed execution, and operational visibility.</p>
+        <div class="login-proof-row"><div class="proof-item"><strong>Event-driven</strong><span>Execution engine</span></div><div class="proof-item"><strong>Distributed</strong><span>Worker pool</span></div><div class="proof-item"><strong>Observable</strong><span>Live activity</span></div></div>
+      </div>
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-node node-one"></div><div class="art-node node-two"></div>
+    </div>
+    <div class="login-panel-wrap">
+      <form id="login-form" class="login-panel">
+        <div class="mobile-brand brand"><span class="brand-mark">F</span><span>flow<span class="brand-light">ops</span></span></div>
+        <div class="eyebrow">WELCOME BACK</div>
+        <h2>Sign in to FlowOps</h2>
+        <p class="muted">Access your workflow command center.</p>
+        <label class="field-label" for="login-username">Username</label>
+        <input id="login-username" name="username" autocomplete="username" placeholder="Enter your username" required value="admin">
+        <label class="field-label" for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <div id="login-error" class="form-error" role="alert"></div>
+        <button class="button button-primary button-full" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        <div class="login-footnote"><span class="lock-icon">◆</span> Protected workspace · Token-based access</div>
+      </form>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="brand sidebar-brand" href="#dashboard" aria-label="FlowOps home"><span class="brand-mark">F</span><span>flow<span class="brand-light">ops</span></span></a>
+        <div class="workspace-switch"><div class="workspace-avatar">W</div><div><strong>Workspace</strong><span>Enterprise environment</span></div><span class="chevron">⌄</span></div>
+      </div>
+      <div class="nav-section-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-link" data-view="workflows"><span class="nav-icon">◇</span> Workflows <span id="nav-workflow-count" class="nav-count">0</span></button>
+        <button class="nav-link" data-view="executions"><span class="nav-icon">↗</span> Executions</button>
+        <button class="nav-link" data-view="activity"><span class="nav-icon">◷</span> Activity log</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-card"><div class="system-card-head"><span class="pulse-dot"></span><strong>System status</strong><span class="system-live">LIVE</span></div><div class="system-service"><span>Worker service</span><span id="sidebar-worker" class="service-state">Checking</span></div><div class="system-service"><span>Scheduler</span><span id="sidebar-scheduler" class="service-state">Checking</span></div></div>
+        <button id="logout-button" class="logout-button"><span>↪</span> Sign out</button>
+        <div class="sidebar-version">FLOWOPS PLATFORM <span>v1.0.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button id="mobile-menu" class="icon-button mobile-menu" aria-label="Open navigation">☰</button><div class="breadcrumb"><span>Workspace</span><span class="crumb-divider">/</span><strong id="breadcrumb-current">Overview</strong></div></div>
+        <div class="topbar-right"><div class="topbar-status"><span class="pulse-dot"></span><span>All systems monitored</span></div><button id="refresh-button" class="icon-button" title="Refresh data" aria-label="Refresh data">↻</button><div class="user-menu"><div class="user-avatar">A</div><div class="user-details"><strong id="user-name">Admin</strong><span>Administrator</span></div></div></div>
+      </header>
+
+      <section id="view-dashboard" class="view active-view">
+        <div class="page-heading"><div><div class="eyebrow">YOUR CONTROL CENTER</div><h1>Overview</h1><p>Monitor workflow health, execution throughput, and distributed services.</p></div><button class="button button-primary" data-action="create-workflow"><span>＋</span> New workflow</button></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span>Total workflows</span><span class="metric-icon icon-violet">◇</span></div><div id="metric-workflows" class="metric-value">—</div><div class="metric-foot"><span class="metric-caption">Defined in this workspace</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Active workflows</span><span class="metric-icon icon-green">↗</span></div><div id="metric-active" class="metric-value">—</div><div class="metric-foot"><span class="status-dot green"></span><span class="metric-caption">Enabled and ready</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Executions today</span><span class="metric-icon icon-blue">▤</span></div><div id="metric-today" class="metric-value">—</div><div class="metric-foot"><span class="metric-caption">Manual + scheduled runs</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Success rate</span><span class="metric-icon icon-amber">✓</span></div><div id="metric-success" class="metric-value">—<small>%</small></div><div class="metric-foot"><span class="metric-caption">Across completed executions</span></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel recent-panel"><div class="panel-heading"><div><h2>Recent executions</h2><p>Your latest workflow activity</p></div><button class="text-button" data-nav="executions">View all <span>→</span></button></div><div id="dashboard-recent" class="table-wrap"><div class="loading-state">Loading recent executions…</div></div></section>
+          <section class="panel services-panel"><div class="panel-heading"><div><h2>Infrastructure</h2><p>Distributed service health</p></div><span class="tiny-live"><i></i> LIVE</span></div><div class="service-visual"><div class="service-ring"><span class="ring-core">F</span><span class="ring-label">CORE</span></div><div class="service-lines"><div class="service-line"><span class="service-line-icon">▣</span><div><strong>API gateway</strong><small>REST interface</small></div><span class="health-pill healthy">Healthy</span></div><div class="service-line"><span class="service-line-icon">⇄</span><div><strong>Worker pool</strong><small>Redis consumer group</small></div><span id="worker-health-pill" class="health-pill pending">Checking</span></div><div class="service-line"><span class="service-line-icon">◷</span><div><strong>Scheduler</strong><small>Interval dispatcher</small></div><span id="scheduler-health-pill" class="health-pill pending">Checking</span></div><div class="service-line"><span class="service-line-icon">▤</span><div><strong>Event queue</strong><small>Redis Streams</small></div><span id="queue-depth" class="queue-value">— pending</span></div></div></div><div class="infra-foot"><span class="status-dot green"></span> Service heartbeat refreshes every 30 seconds</div></section>
+        </div>
+        <section class="panel quick-panel"><div class="panel-heading"><div><h2>Quick start</h2><p>Build your first automated process</p></div></div><div class="quick-steps"><div class="quick-step"><div class="quick-number">01</div><div><strong>Define a workflow</strong><p>Choose actions and arrange them in execution order.</p></div></div><div class="quick-step"><div class="quick-number">02</div><div><strong>Trigger execution</strong><p>Run it on demand or configure a recurring schedule.</p></div></div><div class="quick-step"><div class="quick-number">03</div><div><strong>Observe the outcome</strong><p>Inspect step logs, attempts, and execution results.</p></div></div></div></section>
+      </section>
+
+      <section id="view-workflows" class="view">
+        <div class="page-heading"><div><div class="eyebrow">AUTOMATION CATALOG</div><h1>Workflows</h1><p>Design, schedule, and manage reusable business processes.</p></div><button class="button button-primary" data-action="create-workflow"><span>＋</span> New workflow</button></div>
+        <div class="toolbar"><div class="search-box"><span>⌕</span><input id="workflow-search" type="search" placeholder="Search workflows…" aria-label="Search workflows"></div><div class="toolbar-right"><span id="workflow-result-count" class="muted small-text">0 workflows</span><select id="workflow-filter" class="select-control" aria-label="Filter workflows"><option value="all">All workflows</option><option value="enabled">Enabled</option><option value="disabled">Disabled</option></select></div></div>
+        <div id="workflow-grid" class="workflow-grid"><div class="loading-state">Loading workflows…</div></div>
+      </section>
+
+      <section id="view-executions" class="view">
+        <div class="page-heading"><div><div class="eyebrow">RUNTIME VISIBILITY</div><h1>Executions</h1><p>Track every run from queue acceptance to final outcome.</p></div><button class="button button-secondary" id="execution-refresh">↻ Refresh</button></div>
+        <div class="toolbar"><div class="search-box"><span>⌕</span><input id="execution-search" type="search" placeholder="Search workflow or execution ID…" aria-label="Search executions"></div><div class="toolbar-right"><select id="execution-filter" class="select-control" aria-label="Filter executions"><option value="all">All statuses</option><option value="queued">Queued</option><option value="running">Running</option><option value="succeeded">Succeeded</option><option value="failed">Failed</option></select></div></div>
+        <section class="panel table-panel"><div id="execution-table" class="table-wrap"><div class="loading-state">Loading executions…</div></div></section>
+      </section>
+
+      <section id="view-activity" class="view">
+        <div class="page-heading"><div><div class="eyebrow">AUDIT TRAIL</div><h1>Activity log</h1><p>A chronological record of workflow and execution events.</p></div><button class="button button-secondary" id="activity-refresh">↻ Refresh</button></div>
+        <section class="panel activity-panel"><div class="panel-heading"><div><h2>Workspace events</h2><p>Latest 100 recorded events</p></div><span class="tiny-live"><i></i> UPDATING</span></div><div id="activity-list" class="activity-list"><div class="loading-state">Loading activity…</div></div></section>
+      </section>
+      <footer class="page-footer"><span>© 2026 FlowOps Automation Platform</span><span>Built for reliable orchestration <span class="footer-heart">◆</span></span></footer>
+    </main>
+  </div>
+
+  <div id="workflow-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="workflow-modal-title">
+    <form id="workflow-form" class="modal modal-wide">
+      <div class="modal-header"><div><div class="eyebrow">WORKFLOW DESIGNER</div><h2 id="workflow-modal-title">Create workflow</h2><p>Configure your workflow definition and execution steps.</p></div><button type="button" class="icon-button modal-close" data-close-modal aria-label="Close">×</button></div>
+      <div class="modal-body">
+        <input id="workflow-id" type="hidden">
+        <div class="form-grid"><div class="form-field"><label for="workflow-name">Workflow name <span class="required">*</span></label><input id="workflow-name" maxlength="160" required placeholder="e.g. Customer onboarding pipeline"></div><div class="form-field"><label for="workflow-interval">Schedule interval</label><select id="workflow-interval"><option value="">Manual trigger only</option><option value="60">Every minute (60 seconds)</option><option value="300">Every 5 minutes</option><option value="900">Every 15 minutes</option><option value="3600">Every hour</option><option value="86400">Every 24 hours</option></select></div></div>
+        <div class="form-field"><label for="workflow-description">Description</label><textarea id="workflow-description" rows="2" maxlength="2000" placeholder="What does this workflow automate?"></textarea></div>
+        <div class="form-grid"><div class="form-field"><label for="workflow-retries">Maximum retries</label><select id="workflow-retries"><option value="0">No retries</option><option value="1" selected>1 retry</option><option value="2">2 retries</option><option value="3">3 retries</option><option value="5">5 retries</option></select></div><div class="form-field checkbox-field"><label class="toggle-label" for="workflow-enabled"><span><strong>Workflow enabled</strong><small>Allow manual and scheduled execution</small></span><input id="workflow-enabled" type="checkbox" checked><span class="toggle-ui"></span></label></div></div>
+        <div class="form-field"><div class="field-heading"><label for="workflow-steps">Execution steps <span class="required">*</span></label><button type="button" id="load-template" class="text-button">Load sample steps ↗</button></div><textarea id="workflow-steps" class="code-editor" rows="13" spellcheck="false" required></textarea><div class="field-help">JSON array · 1–50 steps · Supported actions: <code>set</code>, <code>log</code>, <code>math</code>, <code>delay</code>, <code>assert</code>.</div></div>
+        <div id="workflow-form-error" class="form-error"></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="button button-secondary" data-close-modal>Cancel</button><button type="submit" class="button button-primary" id="workflow-save">Save workflow <span>→</span></button></div>
+    </form>
+  </div>
+
+  <div id="detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal detail-modal"><div class="modal-header"><div><div class="eyebrow">EXECUTION INSPECTOR</div><h2 id="detail-title">Execution details</h2><p id="detail-subtitle">Run information and step output.</p></div><button type="button" class="icon-button modal-close" data-close-modal aria-label="Close">×</button></div><div id="detail-content" class="modal-body detail-content"><div class="loading-state">Loading execution…</div></div><div class="modal-footer"><button type="button" class="button button-secondary" data-close-modal>Close</button></div></div>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
